@@ -69,6 +69,10 @@
 
 ## Strategy Mathematics — Intraday X-Multiplier &amp; Retreat Engine
 
+<p align="center">
+  <img src="docs/assets/algostack-execution-matrix-3d.svg" alt="AlgoStack 3D Isometric Multi-Market Execution, 65/45/25 Retreat and Risk Gate Matrix" width="100%" />
+</p>
+
 Defined directly in [`sweep_core.py`](sweep_core.py#L7-L29), each symbol's intraday level ladder is parameterized around its anchor (`prev_close`, `09:35` open re-anchor for NSE, or 2-hour startup anchor for Crypto):
 
 ```text
@@ -83,6 +87,18 @@ Entry & Target Ladder:
   After T/ST/SL or Retreat exit: dynamically re-anchor levels around exit price L
   Round-trip brokerage model: INR 20 flat per round-trip (INR 10 entry + INR 10 exit)
 ```
+
+### Skills Applied &amp; Engineering Learnings
+
+| Skill Domain | Implemented Patterns &amp; Modules | Key Engineering &amp; Interview Takeaways |
+| :--- | :--- | :--- |
+| **Multi-Process Supervision** | `ManagedProcess`, `Watchdog`, `_render_supervisor_loop`, CPU affinity (`process_affinity.py`), captive-portal keepalive (`wifi_keepalive.py`) | Isolating market engines, 9 parameter scanners, and the web UI into independent OS processes lets unstable external feeds restart behind rate-limited backoff guards without crashing execution state (`autohealer.py`). |
+| **IPC &amp; Backpressure Control** | ZeroMQ `PUB/SUB` (`tcp://127.0.0.1:28081` &amp; `28082`) with `SNDHWM=2`, `LINGER=0`, Redis mirror &amp; atomic `live_prices.json` (`ipc_bus.py`) | Dual-lane IPC decouples sub-millisecond in-memory fan-out from blocking disk I/O while ensuring any standalone UI worker still boots safely from atomic snapshots. |
+| **GPU &amp; Vectorised Computing** | `FastSweepState`, `ParallelSweepRunner` (`gpu_sweep.py`), 28-digit `Decimal` grids (`gen_x_values` in `sweep_core.py`) | Switching per-symbol sweeps into batch CuPy CUDA / Numba JIT arrays removes GIL serialization while exact `Decimal` stepping eliminates cumulative float64 grid drift. |
+| **Risk Management &amp; Auth** | `TradeRiskController` (`MAX_DAILY_DRAWDOWN_INR = 7,500`, `12` trades/symbol cap, `20m` loss cooldown in `risk_controls.py`), TOTP 2FA + audit logs (`enterprise_auth.py`) | Hard-coding deterministic pre-trade caps, rate limiters, and optional RBAC/2FA separates strategy research simulation lanes (`S1..S3`, `BestX`) from guarded live order logic. |
+| **Full-Stack Observability UI** | `30`-route Plotly Dash terminal (`unified_dash_v3.py`, `6,567` LOC) + AI Q&amp;A assistant (`/ai`) + Docker Compose Postgres/Redis profile | Partitioning Equity (`/`), Commodity (`/comm`), Crypto (`/crypto`), SL Insights (`/slinsights`), and System Health (`/sys`) views clearly surfaces data staleness and scanner lags in real time. |
+
+> **Architecture Note:** When launched standalone via `python unified_dash_v3.py`, Engine KPI panels show waiting/stale states until live feed workers (`Algofinal.py`, `commodity_engine.py`, `crypto_engine.py`) are started alongside `autohealer.py`.
 
 ---
 
@@ -128,7 +144,8 @@ AlgoStack/
 ├── docs/
 │   ├── assets/
 │   │   ├── algostack-3d-hero.svg      # Animated 3D isometric platform hero banner
-│   │   └── process-topology-3d.svg    # Animated 3D supervisor + ZeroMQ bus architecture diagram
+│   │   ├── process-topology-3d.svg    # Animated 3D supervisor + ZeroMQ bus architecture diagram
+│   │   └── algostack-execution-matrix-3d.svg # Animated 3D retreat ladder & risk guardrail matrix
 │   └── screenshots/
 │       ├── 01_trading_terminal.png    # Captured live Equity desk (/)
 │       ├── 02_commodity_mcx.png       # Captured live MCX Commodity desk (/comm)

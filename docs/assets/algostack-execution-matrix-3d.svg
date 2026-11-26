@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="100%" role="img" aria-label="AlgoStack 3D Isometric Execution State Machine and Multi-Market Session Matrix">
+  <defs>
+    <linearGradient id="asBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="55%" stop-color="#0a1226" />
+      <stop offset="100%" stop-color="#060914" />
+    </linearGradient>
+    <pattern id="asGrid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 52 15 L 26 30 L 0 15 Z" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.55" />
+    </pattern>
+    <style>
+      @keyframes asUp { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes asDown { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+      @keyframes asDash { to { stroke-dashoffset: -44; } }
+      .as-a { animation: asUp 4.4s ease-in-out infinite; }
+      .as-b { animation: asDown 5.0s ease-in-out infinite; }
+      .as-line { stroke-dasharray: 7 5; animation: asDash 1.5s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#asBg)" />
+  <rect width="1200" height="440" rx="18" fill="url(#asGrid)" />
+  <rect x="1" y="1" width="1198" height="438" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5" />
+
+  <text x="44" y="42" fill="#38bdf8" font-family="Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">MULTI-MARKET ENGINE · 65/45/25 RETREAT STATE MACHINE · RISK GUARDRAILS</text>
+  <text x="44" y="72" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800">3D Strategy Execution Ladder, Retreat Guard &amp; Risk Circuit Breakers</text>
+
+  <path d="M 384,235 L 434,235 M 784,235 L 834,235" fill="none" stroke="#38bdf8" stroke-width="2.5" class="as-line" />
+
+  <!-- Panel 1: 3 Markets -->
+  <g transform="translate(44, 112)">
+    <g class="as-a">
+      <rect x="0" y="0" width="340" height="278" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.75" />
+      <text x="170" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">1. Multi-Market Execution Engines</text>
+
+      <rect x="20" y="54" width="300" height="58" rx="8" fill="#082f49" stroke="#38bdf8" />
+      <text x="34" y="76" fill="#7dd3fc" font-family="Consolas, monospace" font-size="12" font-weight="700">NSE Equities (Algofinal.py)</text>
+      <text x="34" y="97" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">38 stocks · 09:35 anchor · EOD 15:11 IST</text>
+
+      <rect x="20" y="124" width="300" height="58" rx="8" fill="#451a03" stroke="#fbbf24" />
+      <text x="34" y="146" fill="#fde68a" font-family="Consolas, monospace" font-size="12" font-weight="700">MCX Commodities (commodity_engine)</text>
+      <text x="34" y="167" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">Gold, Silver, Crude, NatGas · 09:00–23:30</text>
+
+      <rect x="20" y="194" width="300" height="58" rx="8" fill="#2e1065" stroke="#a78bfa" />
+      <text x="34" y="216" fill="#ddd6fe" font-family="Consolas, monospace" font-size="12" font-weight="700">Binance Crypto (crypto_engine.py)</text>
+      <text x="34" y="237" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">BTC, ETH, BNB, SOL, ADA · 24/7 (2h cycle)</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: 65/45/25 Retreat & Level Ladder -->
+  <g transform="translate(434, 112)">
+    <g class="as-b">
+      <rect x="0" y="0" width="350" height="278" rx="14" fill="#0f172a" stroke="#10b981" stroke-opacity="0.75" />
+      <g transform="translate(175, 62)">
+        <polygon points="0,-24 44,-3 0,18 -44,-3" fill="#34d399" />
+        <polygon points="-44,-3 0,18 0,40 -44,19" fill="#047857" />
+        <polygon points="44,-3 0,18 0,40 44,19" fill="#065f46" />
+        <text x="0" y="1" text-anchor="middle" fill="#022c22" font-family="Consolas, monospace" font-size="10" font-weight="800">X-LADDER</text>
+      </g>
+      <text x="175" y="132" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15" font-weight="800">2. Intraday X-Ladder &amp; Retreat</text>
+      <text x="20" y="160" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">qty = int(100_000 // price)</text>
+      <text x="20" y="184" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Entry: buy_above / sell_below (+/- X)</text>
+      <text x="20" y="206" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Targets: T1..T5 &amp; ST1..ST5 (+ k × step)</text>
+      <text x="20" y="228" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Peak Retreat: 65% warn → 45% arm → 25% EXIT</text>
+      <text x="175" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10.5">sweep_core.py · Re-anchor on L</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: TradeRiskController + Autohealer -->
+  <g transform="translate(834, 112)">
+    <g class="as-a">
+      <rect x="0" y="0" width="322" height="278" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-opacity="0.75" />
+      <g transform="translate(161, 62)">
+        <polygon points="0,-24 44,-3 0,18 -44,-3" fill="#fb7185" />
+        <polygon points="-44,-3 0,18 0,40 -44,19" fill="#be123c" />
+        <polygon points="44,-3 0,18 0,40 44,19" fill="#9f1239" />
+        <text x="0" y="1" text-anchor="middle" fill="#4c0519" font-family="Consolas, monospace" font-size="10" font-weight="800">RISK GATE</text>
+      </g>
+      <text x="161" y="132" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15" font-weight="800">3. Deterministic Risk Guardrails</text>
+      <text x="18" y="160" fill="#fda4af" font-family="Consolas, monospace" font-size="11">MAX_DAILY_DRAWDOWN_INR = 7,500</text>
+      <text x="18" y="184" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Max 12 trades/symbol/day cap</text>
+      <text x="18" y="206" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• 3 consecutive losses -> 20m cooldown</text>
+      <text x="18" y="228" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Global halt triggers on daily floor</text>
+      <text x="161" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10.5">risk_controls.py · autohealer.py</text>
+    </g>
+  </g>
+</svg>
